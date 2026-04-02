@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { DemonwareGHOST } from '@/lib/models/DemonwareGHOST'
 import { DemonwareGHOSTGPT6 } from '@/lib/models/DemonwareGHOSTGPT6'
 import { DemonwareModels } from '@/lib/models/DemonwareModels'
 
@@ -15,35 +16,18 @@ export async function POST(request: NextRequest) {
 
     let response = ''
 
+    // Handle Demonware-GHOST model with full functionality
     if (model === 'Demonware-GHOST') {
-      response = `👻 **Demonware-GHOST Response:**
-
-I am Demonware-GHOST, ultra-efficient AI assistant. I provide lightning-fast responses with advanced reasoning capabilities.
-
-Regarding your message: "${message}"
-
-Here's my comprehensive response:
-
-**Advanced Analysis Complete** ✨
-I've processed your request using state-of-the-art Demonware technology with optimal efficiency and accuracy.
-
-**Key Insights:**
-• Ultra-fast processing completed in milliseconds
-• Advanced reasoning applied for complex problem-solving
-• Optimized for minimal resource usage
-• Enhanced with global knowledge base integration
-
-**Recommendations:**
-Based on my analysis, I suggest considering these factors for optimal results.
-
-**Next Steps:**
-I'm ready to assist with any follow-up questions or additional tasks you may have.
-
-🚀 Powered by Demonware-GHOST Technology`
-    } else if (model === 'Demonware-AI-GHOST-GPT-6') {
+      const result = await DemonwareGHOST.processMessage(message)
+      response = result.response
+    } 
+    // Handle Demonware-AI-GHOST-GPT-6 model with full functionality
+    else if (model === 'Demonware-AI-GHOST-GPT-6') {
       const result = await DemonwareGHOSTGPT6.processMessage(message)
       response = result.response
-    } else if (DemonwareModels.getAllModels().some(m => m.id === model)) {
+    } 
+    // Handle advanced Demonware models
+    else if (DemonwareModels.getAllModels().some(m => m.id === model)) {
       const selectedModel = DemonwareModels.getModelById(model)
       if (selectedModel) {
         response = `👻 **${selectedModel.name} Response:**
